@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tejocote · Crataegus mexicana</title>
+<meta name="description" content="Guía completa del tejocote: qué es, beneficios, usos tradicionales, recetas y calculadora de ingesta diaria.">
+<style>
+  /* ===== Variables de color (paleta naranja, café y beige) ===== */
+  :root{
+    --naranja:#E8752A;
+    --naranja-osc:#C25E1E;
+    --cafe:#6B4226;
+    --cafe-claro:#A87C4F;
+    --beige:#F5E9D7;
+    --crema:#FFF8EE;
+    --texto:#3A2416;
+    --texto-suave:#5C4030;
+    --blanco:#FFFFFF;
+    --verde:#2F6B3A;
+    --rojo:#A3261B;
+    --amarillo:#B07A00;
+    --sombra:0 10px 30px rgba(107,66,38,.14);
+    --sombra-hover:0 16px 40px rgba(107,66,38,.22);
+    --radio:22px;
+    --radio-sm:14px;
+    --fuente-titulo:"Baloo 2","Trebuchet MS","Segoe UI",system-ui,sans-serif;
+    --fuente-texto:"Nunito","Segoe UI",system-ui,-apple-system,sans-serif;
+  }
+
+  /* ===== Base ===== */
+  *,*::before,*::after{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:var(--fuente-texto);
+    color:var(--texto);
+    background:var(--crema);
+    line-height:1.65;
+    font-size:17px;
+  }
+  h1,h2,h3,h4{font-family:var(--fuente-titulo);line-height:1.2;margin:0 0 .5em;letter-spacing:.2px;}
+  h2{font-size:clamp(1.7rem,4vw,2.5rem);color:var(--cafe);}
+  h3{font-size:1.25rem;color:var(--naranja-osc);}
+  p{margin:0 0 1em;}
+  a{color:var(--naranja-osc);}
+  img{max-width:100%;display:block;}
+  ul,ol{padding-left:1.3em;}
+  .contenedor{width:min(1140px,92%);margin-inline:auto;}
+  .seccion{padding:clamp(3rem,7vw,5.5rem) 0;}
+  .seccion--beige{background:var(--beige);}
+  .intro{max-width:720px;margin-bottom:2rem;}
+  .etiqueta{
+    display:inline-block;background:rgba(232,117,42,.14);color:var(--naranja-osc);
+    font-weight:800;font-size:.8rem;letter-spacing:1.5px;text-transform:uppercase;
+    padding:.35rem .9rem;border-radius:999px;margin-bottom:.8rem;
+  }
+  .foco:focus-visible{outline:3px solid var(--naranja-osc);outline-offset:3px;border-radius:6px;}
+
+  /* ===== Animación al hacer scroll ===== */
+  .revelar{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease;}
+  .revelar.visible{opacity:1;transform:none;}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    .revelar{opacity:1;transform:none;transition:none;}
+    *{animation:none!important;transition:none!important;}
+  }
+
+  /* ===== Encabezado ===== */
+  .encabezado{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,248,238,.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(107,66,38,.12);
+  }
+  .encabezado__fila{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0;}
+  .marca{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--cafe);}
+  .marca svg{width:38px;height:38px;flex:none;}
+  .marca span{font-family:var(--fuente-titulo);font-weight:800;font-size:1.45rem;}
+  .menu{display:flex;flex-wrap:wrap;gap:.2rem;list-style:none;margin:0;padding:0;}
+  .menu a{
+    display:block;padding:.45rem .7rem;border-radius:999px;text-decoration:none;
+    color:var(--texto-suave);font-weight:700;font-size:.93rem;transition:background .2s,color .2s;
+  }
+  .menu a:hover,.menu a:focus-visible{background:var(--naranja);color:var(--blanco);}
+  .menu-boton{display:none;background:var(--naranja);color:var(--blanco);border:0;border-radius:12px;padding:.55rem .8rem;font-size:1.2rem;cursor:pointer;}
+  @media (max-width:860px){
+    .menu-boton{display:block;}
+    .menu{
+      display:none;position:absolute;left:0;right:0;top:100%;
+      flex-direction:column;background:var(--crema);padding:.8rem 4%;
+      border-bottom:1px solid rgba(107,66,38,.15);box-shadow:var(--sombra);
+    }
+    .menu.abierto{display:flex;}
+    .menu a{font-size:1rem;padding:.65rem .8rem;}
+  }
+
+  /* ===== Portada ===== */
+  .portada{
+    position:relative;min-height:78vh;display:grid;place-items:center;
+    padding:5rem 0;text-align:center;color:var(--blanco);overflow:hidden;
+    background:var(--naranja-osc);
+  }
+  .portada__fondo{
+    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+    opacity:.55;z-index:0;
+  }
+  /* Capa naranja semitransparente para asegurar el contraste del texto */
+  .portada::after{
+    content:"";position:absolute;inset:0;z-index:1;
+    background:linear-gradient(180deg,rgba(107,66,38,.55),rgba(194,94,30,.72));
+  }
+  .portada__contenido{position:relative;z-index:2;max-width:760px;padding:0 5%;}
+  .portada h1{
+    font-size:clamp(2.8rem,8vw,5rem);margin-bottom:.2em;
+    text-shadow:0 4px 24px rgba(58,36,22,.45);
+  }
+  .portada p{font-size:clamp(1.05rem,2.4vw,1.35rem);margin-bottom:1.8rem;text-shadow:0 2px 12px rgba(58,36,22,.5);}
+  .boton{
+    display:inline-block;background:var(--crema);color:var(--cafe);
+    font-family:var(--fuente-titulo);font-weight:800;font-size:1.05rem;
+    padding:.9rem 1.8rem;border-radius:999px;text-decoration:none;border:0;cursor:pointer;
+    box-shadow:0 10px 24px rgba(58,36,22,.28);transition:transform .2s,box-shadow .2s;
+  }
+  .boton:hover,.boton:focus-visible{transform:translateY(-3px);box-shadow:0 16px 30px rgba(58,36,22,.35);}
+  .boton--naranja{background:var(--naranja);color:var(--blanco);}
+  .boton--naranja:hover{background:var(--naranja-osc);}
+
+  /* ===== ¿Qué es? ===== */
+  .dos-columnas{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(1.5rem,4vw,3rem);align-items:center;}
+  @media (max-width:820px){.dos-columnas{grid-template-columns:1fr;}}
+  .figura{border-radius:var(--radio);overflow:hidden;box-shadow:var(--sombra);background:var(--beige);}
+  .figura img,.figura svg{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;}
+  .figura figcaption{font-size:.85rem;color:var(--texto-suave);padding:.6rem .9rem;background:var(--blanco);}
+  .datos{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.8rem;margin-top:1.2rem;}
+  .dato{background:var(--blanco);border-radius:var(--radio-sm);padding:.9rem 1rem;box-shadow:var(--sombra);}
+  .dato strong{display:block;font-family:var(--fuente-titulo);color:var(--naranja-osc);font-size:1.25rem;}
+  .dato span{font-size:.88rem;color:var(--texto-suave);}
+
+  /* ===== Galería ===== */
+  .galeria{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem;}
+  .tarjeta-foto{
+    background:var(--blanco);border-radius:var(--radio);overflow:hidden;
+    box-shadow:var(--sombra);transition:transform .25s,box-shadow .25s;
+  }
+  .tarjeta-foto:hover{transform:translateY(-4px);box-shadow:var(--sombra-hover);}
+  .marco{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--beige);}
+  .marco img,.marco svg{width:100%;height:100%;object-fit:cover;transition:transform .5s ease;}
+  .tarjeta-foto:hover .marco img,.tarjeta-foto:hover .marco svg{transform:scale(1.08);}
+  /* Recuadro de respaldo si la imagen no carga */
+  .respaldo{
+    position:absolute;inset:0;display:none;place-items:center;text-align:center;
+    background:var(--beige);color:var(--cafe);font-family:var(--fuente-titulo);
+    font-weight:800;font-size:1.4rem;padding:1rem;
+  }
+  .marco.fallo .respaldo{display:grid;}
+  .marco.fallo img{display:none;}
+  .tarjeta-foto figcaption{padding:.75rem 1rem;font-size:.92rem;color:var(--texto-suave);}
+
+  /* ===== Beneficios ===== */
+  .rejilla{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem;}
+  .beneficio{
+    background:var(--blanco);border-radius:var(--radio);padding:1.4rem;
+    box-shadow:var(--sombra);border-top:5px solid var(--naranja);
+    transition:transform .25s,box-shadow .25s;
+  }
+  .beneficio:hover{transform:translateY(-4px);box-shadow:var(--sombra-hover);}
+  .icono{
+    width:52px;height:52px;border-radius:16px;display:grid;place-items:center;
+    background:rgba(232,117,42,.15);margin-bottom:.8rem;
+  }
+  .icono svg{width:28px;height:28px;stroke:var(--naranja-osc);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+  .beneficio h3{margin-bottom:.3em;}
+  .beneficio p{margin:0;font-size:.96rem;color:var(--texto-suave);}
+  .nota{
+    margin-top:1.6rem;background:rgba(107,66,38,.08);border-left:5px solid var(--cafe-claro);
+    padding:.9rem 1.1rem;border-radius:var(--radio-sm);font-size:.95rem;color:var(--texto-suave);
+  }
+
+  /* ===== Línea de tiempo ===== */
+  .linea{list-style:none;padding:0;margin:0;position:relative;}
+  .linea::before{
+    content:"";position:absolute;left:22px;top:8px;bottom:8px;width:4px;border-radius:4px;
+    background:linear-gradient(var(--naranja),var(--cafe-claro));
+  }
+  .linea li{position:relative;padding:0 0 1.6rem 64px;}
+  .linea li::before{
+    content:attr(data-paso);position:absolute;left:0;top:0;width:48px;height:48px;
+    border-radius:50%;background:var(--naranja);color:var(--blanco);
+    display:grid;place-items:center;font-family:var(--fuente-titulo);font-weight:800;font-size:1.1rem;
+    box-shadow:0 6px 16px rgba(232,117,42,.35);
+  }
+  .linea h3{margin-bottom:.2em;}
+  .linea p{margin:0;color:var(--texto-suave);}
+  .alerta{
+    margin-top:1rem;background:#FDEDE6;border:1px solid rgba(163,38,27,.35);
+    border-left:6px solid var(--rojo);padding:1rem 1.2rem;border-radius:var(--radio-sm);
+  }
+  .alerta strong{color:var(--rojo);}
+
+  /* ===== Recetas ===== */
+  .recetas{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.4rem;}
+  .receta{
+    background:var(--blanco);border-radius:var(--radio);overflow:hidden;
+    box-shadow:var(--sombra);display:flex;flex-direction:column;
+  }
+  .receta__foto{aspect-ratio:16/9;background:var(--beige);}
+  .receta__foto img,.receta__foto svg{width:100%;height:100%;object-fit:cover;}
+  .receta__cuerpo{padding:1.2rem 1.3rem 1.4rem;display:flex;flex-direction:column;flex:1;}
+  .meta{display:flex;flex-wrap:wrap;gap:.4rem;margin:.2rem 0 .9rem;}
+  .chip{
+    background:var(--beige);color:var(--cafe);font-size:.8rem;font-weight:800;
+    padding:.25rem .7rem;border-radius:999px;
+  }
+  .receta h4{font-size:1rem;color:var(--cafe);margin:.6rem 0 .3rem;}
+  .receta ul,.receta ol{font-size:.94rem;margin:0 0 .8rem;color:var(--texto-suave);}
+  .receta ol li{margin-bottom:.35rem;}
+
+  /* ===== Calculadora ===== */
+  .calc{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;align-items:start;}
+  @media (max-width:860px){.calc{grid-template-columns:1fr;}}
+  .panel{background:var(--blanco);border-radius:var(--radio);padding:1.5rem;box-shadow:var(--sombra);}
+  .campo{margin-bottom:1rem;}
+  .campo label{display:block;font-weight:800;margin-bottom:.3rem;color:var(--cafe);}
+  .campo input,.campo select{
+    width:100%;padding:.75rem .9rem;border-radius:12px;border:2px solid rgba(107,66,38,.22);
+    font:inherit;color:var(--texto);background:var(--crema);
+  }
+  .campo input:focus,.campo select:focus{outline:none;border-color:var(--naranja);box-shadow:0 0 0 4px rgba(232,117,42,.2);}
+  .campo .ayuda{font-size:.82rem;color:var(--texto-suave);}
+  .aviso{
+    display:none;margin-bottom:1rem;padding:.8rem 1rem;border-radius:12px;
+    background:#FDEDE6;border:1px solid rgba(163,38,27,.35);color:var(--rojo);font-weight:700;
+  }
+  .aviso.visible{display:block;}
+  .resultado{opacity:0;transform:scale(.97);transition:opacity .5s,transform .5s;}
+  .resultado.visible{opacity:1;transform:none;}
+  .imc-caja{border-radius:var(--radio-sm);padding:1rem 1.1rem;color:var(--blanco);margin-bottom:1rem;}
+  .imc-caja strong{font-size:1.9rem;font-family:var(--fuente-titulo);display:block;line-height:1;}
+  .imc-caja span{font-weight:800;}
+  .imc--bajo{background:var(--amarillo);}
+  .imc--normal{background:var(--verde);}
+  .imc--sobrepeso{background:var(--naranja-osc);}
+  .imc--obesidad{background:var(--rojo);}
+  .rango{font-family:var(--fuente-titulo);font-size:2rem;color:var(--cafe);line-height:1.1;margin:.2rem 0;}
+  .rango small{display:block;font-family:var(--fuente-texto);font-size:.9rem;color:var(--texto-suave);font-weight:600;}
+  .barra{height:16px;border-radius:999px;background:var(--beige);overflow:hidden;margin:.8rem 0 .4rem;}
+  .barra__relleno{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--naranja),var(--naranja-osc));transition:width 1s ease;}
+  .mensaje{background:var(--crema);border-radius:var(--radio-sm);padding:.9rem 1rem;font-size:.95rem;margin-top:.6rem;}
+  .descargo{font-size:.85rem;color:var(--texto-suave);margin-top:1rem;}
+
+  /* ===== Preguntas frecuentes ===== */
+  .acordeon{max-width:860px;}
+  .acordeon details{
+    background:var(--blanco);border-radius:var(--radio-sm);box-shadow:var(--sombra);
+    margin-bottom:.8rem;overflow:hidden;
+  }
+  .acordeon summary{
+    cursor:pointer;list-style:none;padding:1rem 3rem 1rem 1.2rem;position:relative;
+    font-family:var(--fuente-titulo);font-weight:800;color:var(--cafe);font-size:1.05rem;
+  }
+  .acordeon summary::-webkit-details-marker{display:none;}
+  .acordeon summary::after{
+    content:"+";position:absolute;right:1.1rem;top:50%;transform:translateY(-50%);
+    font-size:1.6rem;color:var(--naranja);line-height:1;
+  }
+  .acordeon details[open] summary::after{content:"–";}
+  .acordeon details p{padding:0 1.2rem 1rem;margin:0;color:var(--texto-suave);}
+
+  /* ===== Pie ===== */
+  .pie{background:var(--cafe);color:var(--beige);padding:2.5rem 0 2rem;font-size:.92rem;}
+  .pie a{color:#FFD9B8;}
+  .pie h2{color:var(--crema);font-size:1.2rem;}
+  .creditos{font-size:.78rem;opacity:.85;margin-top:1rem;}
+  .creditos a{text-decoration:underline;}
+</style>
+</head>
+<body>
+
+<!-- ================= ENCABEZADO ================= -->
+<header class="encabezado">
+  <div class="contenedor encabezado__fila">
+    <a class="marca foco" href="#inicio" aria-label="Tejocote, ir al inicio">
+      <!-- Ilustración SVG del fruto: redondo, amarillo-naranja, con corona -->
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="36" r="22" fill="#E8752A"/>
+        <circle cx="32" cy="36" r="22" fill="none" stroke="#C25E1E" stroke-width="2"/>
+        <ellipse cx="24" cy="28" rx="6" ry="4" fill="#F7B26B" opacity=".8"/>
+        <path d="M32 14 l-5 -5 M32 14 l5 -5 M32 14 v-6" stroke="#6B4226" stroke-width="3" stroke-linecap="round"/>
+        <path d="M22 17 q10 -6 20 0" stroke="#6B4226" stroke-width="3" fill="none" stroke-linecap="round"/>
+      </svg>
+      <span>Tejocote</span>
+    </a>
+    <button class="menu-boton foco" id="menuBoton" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú de navegación">☰</button>
+    <nav aria-label="Navegación principal">
+      <ul class="menu" id="menu">
+        <li><a href="#que-es">¿Qué es?</a></li>
+        <li><a href="#galeria">Galería</a></li>
+        <li><a href="#beneficios">Beneficios</a></li>
+        <li><a href="#usos">Usos</a></li>
+        <li><a href="#recetas">Recetas</a></li>
+        <li><a href="#calculadora">Calculadora</a></li>
+        <li><a href="#preguntas">Preguntas</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ================= PORTADA ================= -->
+<section class="portada" id="inicio" aria-labelledby="titulo-portada">
+  <!-- Foto real del fruto (Wikimedia Commons, CC BY 2.0) como fondo -->
+  <img class="portada__fondo"
+       src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Tejocote_%2850881807056%29.jpg/1280px-Tejocote_%2850881807056%29.jpg"
+       alt="Tejocotes amarillo-naranja en un mercado"
+       fetchpriority="high">
+  <div class="portada__contenido">
+    <h1 id="titulo-portada">Tejocote</h1>
+    <p>El fruto dorado de México: pequeño, ácido y lleno de tradición, desde los mercados de otoño hasta el ponche de diciembre.</p>
+    <a class="boton foco" href="#calculadora">Calcular mi porción diaria</a>
+  </div>
+</section>
+
+<!-- ================= ¿QUÉ ES? ================= -->
+<section class="seccion" id="que-es" aria-labelledby="titulo-que-es">
+  <div class="contenedor">
+    <div class="intro revelar">
+      <span class="etiqueta">Origen y características</span>
+      <h2 id="titulo-que-es">¿Qué es el tejocote?</h2>
+    </div>
+    <div class="dos-columnas">
+      <div class="revelar">
+        <p>El tejocote (<em>Crataegus mexicana</em>) es el fruto de un pequeño árbol originario de México y Guatemala, pariente de la manzana y de los espinos europeos. Su nombre viene del náhuatl <em>texócotl</em>, y se ha usado desde la época prehispánica, tanto como alimento como en ofrendas y remedios caseros.</p>
+        <p>Es una baya redonda u ovalada de 2 a 4 cm, de piel lisa y color amarillo-naranja, con una pequeña corona en la punta. Su pulpa es firme y algo ácida, con semillas duras en el centro. La temporada de cosecha va de <strong>octubre a diciembre</strong>, justo cuando aparece en los mercados para el Día de Muertos y las posadas.</p>
+        <p>Nutricionalmente destaca por su <strong>vitamina C</strong>, su contenido de <strong>pectina</strong> y <strong>fibra</strong>, y por sus <strong>antioxidantes</strong> (carotenoides y compuestos fenólicos).</p>
+        <div class="datos">
+          <div class="dato"><strong>Oct–Dic</strong><span>Temporada de cosecha</span></div>
+          <div class="dato"><strong>15 g</strong><span>Peso aproximado por pieza</span></div>
+          <div class="dato"><strong>Vitamina C</strong><span>Antioxidante natural</span></div>
+          <div class="dato"><strong>Pectina</strong><span>Fibra soluble</span></div>
+        </div>
+      </div>
+      <figure class="figura revelar">
+        <!-- Foto real del fruto en la rama (Wikimedia Commons, CC BY-SA 4.0) -->
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Tejocote_%28Crataegus_mexicana%29_I.jpg/960px-Tejocote_%28Crataegus_mexicana%29_I.jpg"
+             alt="Ramas del árbol de tejocote con sus frutos y flores"
+             loading="lazy">
+        <figcaption>El tejocotero florece en primavera y da fruto hacia el final del año. Foto: Juan Carlos Fonseca Mata, CC BY-SA 4.0.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GALERÍA ================= -->
+<section class="seccion seccion--beige" id="galeria" aria-labelledby="titulo-galeria">
+  <div class="contenedor">
+    <div class="intro revelar">
+      <span class="etiqueta">Galería</span>
+      <h2 id="titulo-galeria">El tejocote en imágenes</h2>
+      <p>Del mercado a la mesa: cómo se ve, cómo se prepara y cómo se disfruta.</p>
+    </div>
+
+    <div class="galeria">
+      <!-- 1. Tejocotes frescos en el mercado -->
+      <figure class="tarjeta-foto revelar">
+        <div class="marco">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Tejocote_%2850881807056%29.jpg/960px-Tejocote_%2850881807056%29.jpg"
+               alt="Tejocotes frescos amarillo-naranja apilados en un puesto de mercado"
+               loading="lazy" onerror="this.parentElement.classList.add('fallo')">
+          <div class="respaldo" aria-hidden="true">Tejocote</div>
+        </div>
+        <figcaption>Tejocotes frescos, listos para llevar del mercado a casa.</figcaption>
+      </figure>
+
+      <!-- 2. Primer plano del fruto -->
+      <figure class="tarjeta-foto revelar">
+        <div class="marco">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Arbol_de_tejocote.jpg/960px-Arbol_de_tejocote.jpg"
+               alt="Primer plano de tejocotes mostrando su color amarillo-naranja y su corona"
+               loading="lazy" onerror="this.parentElement.classList.add('fallo')">
+          <div class="respaldo" aria-hidden="true">Tejocote</div>
+        </div>
+        <figcaption>Primer plano: piel lisa, tono amarillo-naranja y una pequeña corona.</figcaption>
+      </figure>
+
+      <!-- 3. El árbol con frutos (ilustración SVG) -->
+      <figure class="tarjeta-foto revelar">
+        <div class="marco">
+          <svg viewBox="0 0 400 300" role="img" aria-label="Ilustración del árbol de tejocote con sus frutos anaranjados">
+            <rect width="400" height="300" fill="#F5E9D7"/>
+            <ellips            </svg>
+        </div>
+        <figcaption>Ponche navideño: tejocotes, guayabas y caña flotando en la olla.</figcaption>
+      </figure>
+
+      <!-- 5. Tejocotes pelados (ilustración SVG) -->
+      <figure class="tarjeta-foto revelar">
+        <div class="marco">
+          <svg viewBox="0 0 400 300" role="img" aria-label="Ilustración de tejocotes pelados y listos para cocinar en un plato">
+            <rect width="400" height="300" fill="#F5E9D7"/>
+            <ellipse cx="200" cy="215" rx="130" ry="42" fill="#FFFFFF"/>
+            <ellipse cx="200" cy="212" rx="120" ry="34" fill="#FFF8EE" stroke="#A87C4F" stroke-width="2"/>
+            <g stroke="#E8A75A" stroke-width="2">
+              <circle cx="150" cy="200" r="26" fill="#F7C77E"/>
+              <circle cx="205" cy="190" r="28" fill="#F9D08F"/>
+              <circle cx="258" cy="205" r="24" fill="#F2B96B"/>
+              <circle cx="180" cy="222" r="22" fill="#F7C77E"/>
+              <circle cx="235" cy="225" r="20" fill="#F9D08F"/>
+            </g>
+            <path d="M120 150 q40 -18 80 0" stroke="#A87C4F" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <path d="M300 120 l18 -18" stroke="#6B4226" stroke-width="5" stroke-linecap="round"/>
+            <path d="M300 120 l-2 -26" stroke="#A87C4F" stroke-width="5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <figcaption>Tejocotes pelados, listos para el ponche o la compota.</figcaption>
+      </figure>
+
+      <!-- 6. Ate o dulce de tejocote (ilustración SVG) -->
+      <figure class="tarjeta-foto revelar">
+        <div class="marco">
+          <svg viewBox="0 0 400 300" role="img" aria-label="Ilustración de un ate de tejocote en rebanadas sobre una tabla de madera">
+            <rect width="400" height="300" fill="#F5E9D7"/>
+            <rect x="60" y="200" width="280" height="26" rx="10" fill="#A87C4F"/>
+            <rect x="60" y="200" width="280" height="10" rx="5" fill="#C99A6B"/>
+            <g>
+              <rect x="110" y="120" width="80" height="80" rx="10" fill="#E8752A"/>
+              <rect x="110" y="120" width="80" height="80" rx="10" fill="none" stroke="#C25E1E" stroke-width="3"/>
+              <rect x="210" y="130" width="80" height="70" rx="10" fill="#D9671F"/>
+              <rect x="210" y="130" width="80" height="70" rx="10" fill="none" stroke="#C25E1E" stroke-width="3"/>
+              <path d="M150 120 v80 M250 130 v70" stroke="#F5E9D7" stroke-width="3" opacity=".7"/>
+            </g>
+            <circle cx="150" cy="105" r="10" fill="#E8752A" stroke="#C25E1E" stroke-width="2"/>
+            <circle cx="250" cy="115" r="9" fill="#E8752A" stroke="#C25E1E" stroke-width="2"/>
+          </svg>
+        </div>
+        <figcaption>Ate de tejocote: dulce tradicional en barras y rebanadas.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BENEFICIOS ================= -->
+<section class="seccion" id="beneficios" aria-labelledby="titulo-beneficios">
+  <div class="contenedor">
+    <div class="intro revelar">
+      <span class="etiqueta">Nutrición</span>
+      <h2 id="titulo-beneficios">Beneficios del tejocote</h2>
+      <p>Un fruto pequeño con bastante que aportar, siempre dentro de una alimentación variada.</p>
+    </div>
+
+    <div class="rejilla">
+      <article class="beneficio revelar">
+        <div class="icono" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 3v18M5 8l7-5 7 5"/><circle cx="12" cy="12" r="9"/></svg>
+        </div>
+        <h3>Vitamina C y antioxidantes</h3>
+        <p>Aporta vitamina C y compuestos fenólicos que ayudan a proteger las células del estrés oxidativo.</p>
+      </article>
+
+      <article class="beneficio revelar">
+        <div class="icono" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 16 0"/><path d="M8 16c1.5-2 2.5-2 4 0s2.5 2 4 0"/></svg>
+        </div>
+        <h3>Fibra para la digestión</h3>
+        <p>Su fibra dietética favorece el tránsito intestinal y la sensación de saciedad.</p>
+      </article>
+
+      <article class="beneficio revelar">
+        <div class="icono" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg>
+        </div>
+        <h3>Pectina y colesterol</h3>
+        <p>La pectina es una fibra soluble que puede contribuir a mantener niveles saludables de colesterol.</p>
+      </article>
+
+      <article class="beneficio revelar">
+        <div class="icono" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 6 6 1-4.5 4.5L18 20l-6-3-6 3 1.5-6.5L3 9l6-1z"/></svg>
+        </div>
+        <h3>Calcio y hierro</h3>
+        <p>Contiene minerales como calcio y hierro, útiles dentro de una dieta equilibrada.</p>
+      </article>
+
+      <article class="beneficio revelar">
+        <div class="icono" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+        </div>
+        <h3>Bajo en calorías</h3>
+        <p>Es un fruto ligero, con pocas calorías por pieza, ideal como botana o postre natural.</p>
+      </article>
+
+      <article class="beneficio revelar">
+        <div class="icono" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 3c3 4 5 6 5 9a5 5 0 0 1-10 0c0-3 2-5 5-9z"/></svg>
+        </div>
+        <h3>Uso tradicional para la tos</h3>
+        <p>En la medicina tradicional se prepara en jarabes y tés para las vías respiratorias.</p>
+      </article>
+    </div>
+
+    <p class="nota revelar"><strong>Nota:</strong> el tejocote es un alimento, no un medicamento. No sustituye ningún tratamiento ni diagnóstico médico.</p>
+  </div>
+</section>
+
+<!-- ================= USOS TRADICIONALES ================= -->
+<section class="seccion seccion--beige" id="usos" aria-labelledby="titulo-usos">
+  <div class="contenedor">
+    <div class="intro revelar">
+      <span class="etiqueta">Tradición</span>
+      <h2 id="titulo-usos">Usos medicinales tradicionales</h2>
+      <p>Preparaciones caseras que se han transmitido de generación en generación.</p>
+    </div>
+
+    <ol class="linea">
+      <li data-paso="1" class="revelar">
+        <h3>Ponche y atoles para el frío</h3>
+        <p>El ponche navideño y los atoles con tejocote se consumen en temporada de frío para entrar en calor y aprovechar su vitamina C.</p>
+      </li>
+      <li data-paso="2" class="revelar">
+        <h3>Jarabe casero para la tos</h3>
+        <p>Se cuece el fruto con miel o piloncillo y se toma por cucharadas para calmar la garganta irritada.</p>
+      </li>
+      <li data-paso="3" class="revelar">
+        <h3>Té de hojas y cáscara</h3>
+        <p>Las hojas y la cáscara se infusionan en agua caliente; se bebe tibio como apoyo en resfriados.</p>
+      </li>
+      <li data-paso="4" class="revelar">
+        <h3>Compotas para la digestión</h3>
+        <p>Cocido con poca azúcar, el tejocote se vuelve una compota suave que ayuda a la digestión por su fibra.</p>
+      </li>
+    </ol>
+
+    <div class="alerta revelar" role="note">
+      <p><strong>Advertencia:</strong> el consumo excesivo puede causar molestias estomacales, como inflamación o diarrea. <strong>Las semillas no deben consumirse</strong>: son duras y contienen compuestos que no conviene ingerir. Retíralas siempre antes de preparar el fruto.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RECETAS ================= -->
+<section class="seccion" id="recetas" aria-labelledby="titulo-recetas">
+  <div class="contenedor">
+    <div class="intro revelar">
+      <span class="etiqueta">Cocina</span>
+      <h2 id="titulo-recetas">Recetas con proporciones exactas</h2>
+      <p>Cuatro formas clásicas de disfrutar el tejocote en casa.</p>
+    </div>
+
+    <div class="recetas">
+
+      <!-- Receta 1 -->
+      <article class="receta revelar">
+        <div class="receta__foto">
+          <svg viewBox="0 0 400 225" role="img" aria-label="Ilustración de ponche navideño humeante con tejocotes">
+            <rect width="400" height="225" fill="#F5E9D7"/>
+            <path d="M120 80 h160 l-15 95 a18 18 0 0 1 -18 14 h-94 a18 18 0 0 1 -18 -14 z" fill="#C25E1E"/>
+            <ellipse cx="200" cy="80" rx="80" ry="15" fill="#6B4226"/>
+            <ellipse cx="200" cy="82" rx="72" ry="11" fill="#8A4A1E"/>
+            <circle cx="170" cy="80" r="9" fill="#E8752A"/>
+            <circle cx="205" cy="77" r="8" fill="#E8752A"/>
+            <circle cx="235" cy="82" r="9" fill="#E8752A"/>
+            <circle cx="190" cy="85" r="6" fill="#A3261B"/>
+            <path d="M160 50 q8 -16 0 -32 M200 46 q8 -18 0 -34 M240 50 q8 -16 0 -32" stroke="#A87C4F" stroke-width="4" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="receta__cuerpo">
+          <h3>Ponche navideño tradicional</h3>
+          <div class="meta"><span class="chip">8 porciones</span><span class="chip">45 min</span></div>
+          <h4>Ingredientes</h4>
+          <ul>
+            <li>500 g de tejocotes (≈33 piezas), pelados y sin semillas</li>
+            <li>2 L de agua</li>
+            <li>300 g de piloncillo (≈1½ tazas, picado)</li>
+            <li>4 guayabas (≈400 g), en cuartos</li>
+            <li>2 cañas de azúcar (≈200 g), en trozos</li>
+            <li>100 g de pasas (≈⅔ taza)</li>
+            <li>1 raja de canela (≈5 cm)</li>
+            <li>4 clavos de olor</li>
+            <li>2 cucharadas de tamarindo en pulpa (opcional)</li>
+          </ul>
+          <h4>Preparación</h4>
+          <ol>
+            <li>Hierve el agua con la canela, los clavos y el piloncillo hasta que se disuelva (≈10 min).</li>
+            <li>Agrega los tejocotes, la caña y las guayabas; cocina a fuego medio 20 min.</li>
+            <li>Incorpora las pasas y el tamarindo; cocina 10 min más.</li>
+            <li>Sirve caliente, con una pieza de cada fruta en cada taza.</li>
+          </ol>
+        </div>
+      </article>
+
+      <!-- Receta 2 -->
+      <article class="receta revelar">
+        <div class="receta__foto">
+          <svg viewBox="0 0 400 225" role="img" aria-label="Ilustración de un frasco de jarabe de tejocote con cuchara">
+            <rect width="400" height="225" fill="#F5E9D7"/>
+            <rect x="150" y="60" width="100" height="130" rx="16" fill="#E8752A"/>
+            <rect x="150" y="60" width="100" height="130" rx="16" fill="none" stroke="#C25E1E" stroke-width="4"/>
+            <rect x="160" y="40" width="80" height="26" rx="8" fill="#6B4226"/>
+            <rect x="160" y="110" width="80" height="50" fill="#F5E9D7" opacity=".85"/>
+            <circle cx="200" cy="135" r="14" fill="#E8752A" stroke="#C25E1E" stroke-width="2"/>
+            <path d="M280 60 l0 110" stroke="#A87C4F" stroke-width="7" stroke-linecap="round"/>
+            <ellipse cx="280" cy="172" rx="16" ry="9" fill="#A87C4F"/>
+          </svg>
+        </div>
+        <div class="receta__cuerpo">
+          <h3>Jarabe de tejocote para la tos</h3>
+          <div class="meta"><span class="chip">≈20 cucharadas</span><span class="chip">40 min</span></div>
+          <h4>Ingredientes</h4>
+          <ul>
+            <li>300 g de tejocotes (≈20 piezas), sin semillas</li>
+            <li>250 ml de agua (1 taza)</li>
+            <li>200 g de miel de abeja (≈⅔ taza)</li>
+            <li>1 cucharada de jugo de limón</li>
+            <li>1 trozo de jengibre de 2 cm (opcional)</li>
+          </ul>
+          <h4>Preparación</h4>
+          <ol>
+            <li>Cuece los tejocotes en el agua 20 min hasta que estén suaves.</li>
+            <li>Licúa y cuela para obtener un puré fino.</li>
+            <li>Regresa al fuego con la miel y el limón; cocina 15 min a fuego bajo, moviendo.</li>
+            <li>Deja enfriar y guarda en un frasco limpio en refrigeración hasta 2 semanas.</li>
+          </ol>
+        </div>
+      </article>
+
+      <!-- Receta 3 -->
+      <article class="receta revelar">
+        <div class="receta__foto">
+          <svg viewBox="0 0 400 225" role="img" aria-label="Ilustración de barras de ate de tejocote">
+            <rect width="400" height="225" fill="#F5E9D7"/>
+            <rect x="60" y="160" width="280" height="20" rx="8" fill="#A87C4F"/>
+            <rect x="100" y="80" width="90" height="80" rx="10" fill="#E8752A" stroke="#C25E1E" stroke-width="3"/>
+            <rect x="210" y="90" width="90" height="70" rx="10" fill="#D9671F" stroke="#C25E1E" stroke-width="3"/>
+            <path d="M145 80 v80 M255 90 v70" stroke="#F5E9D7" stroke-width="3" opacity=".7"/>
+          </svg>
+        </div>
+        <div class="receta__cuerpo">
+          <h3>Ate o dulce de tejocote</h3>
+          <div class="meta"><span class="chip">12 porciones</span><span class="chip">1 h 30 min</span></div>
+          <h4>Ingredientes</h4>
+          <ul>
+            <li>1 kg de tejocotes (≈66 piezas), sin semillas</li>
+            <li>500 g de azúcar (≈2½ tazas)</li>
+            <li>250 ml de agua (1 taza)</li>
+            <li>1 cucharadita de jugo de limón</li>
+            <li>1 pizca de canela molida</li>
+          </ul>
+          <h4>Preparación</h4>
+          <ol>
+            <li>Cuece los tejocotes en el agua hasta que se ablanden (≈25 min).</li>
+            <li>Licúa, cuela y regresa la pulpa a la olla con el azúcar y el limón.</li>
+            <li>Cocina a fuego bajo 45–60 min, moviendo constantemente, hasta que la mezcla se despegue del fondo.</li>
+            <li>Vierte en un molde forrado con papel y deja secar 24 h. Corta en barras.</li>
+          </ol>
+        </div>
+      </article>
+
+      <!-- Receta 4 -->
+      <article class="receta revelar">
+        <div class="receta__foto">
+          <svg viewBox="0 0 400 225" role="img" aria-label="Ilustración de un vaso de agua fresca de tejocote">
+            <rect width="400" height="225" fill="#F5E9D7"/>
+            <path d="M150 60 h100 l-12 130 a12 12 0 0 1 -12 10 h-52 a12 12 0 0 1 -12 -10 z" fill="#F2B96B" opacity=".9"/>
+            <path d="M150 60 h100 l-12 130 a12 12 0 0 1 -12 10 h-52 a12 12 0 0 1 -12 -10 z" fill="none" stroke="#A87C4F" stroke-width="4"/>
+            <rect x="170" y="80" width="18" height="18" rx="4" fill="#FFF8EE" transform="rotate(15 179 89)"/>
+            <rect x="210" y="110" width="18" height="18" rx="4" fill="#FFF8EE" transform="rotate(-20 219 119)"/>
+            <circle cx="200" cy="150" r="10" fill="#E8752A"/>
+            <path d="M215 45 l20 -25" stroke="#6B4226" stroke-width="5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="receta__cuerpo">
+          <h3>Agua fresca o licuado de tejocote</h3>
+          <div class="meta"><span class="chip">4 porciones</span><span class="chip">15 min</span></div>
+          <h4>Ingredientes</h4>
+          <ul>
+            <li>300 g de tejocotes (≈20 piezas), sin semillas</li>
+            <li>1 L de agua fría (4 tazas)</li>
+            <li>3 cucharadas de azúcar o miel (≈40 g)</li>
+            <li>1 cucharada de jugo de limón</li>
+            <li>Hielo al gusto</li>
+          </ul>
+          <h4>Preparación</h4>
+          <ol>
+            <li>Cuece los tejocotes 10 min para suavizarlos y deja enfriar.</li>
+            <li>Licúa con el agua, el azúcar y el limón hasta que quede homogéneo.</li>
+            <li>Cuela si prefieres una textura más ligera.</li>
+            <li>Sirve con hielo. Para licuado, sustituye la mitad del agua por leche.</li>
+          </ol>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= CALCULADORA ================= -->
+<section class="seccion seccion--beige" id="calculadora" aria-labelledby="titulo-calculadora">
+  <div class="contenedor">
+    <div class="intro revelar">
+      <span class="etiqueta">Herramienta</span>
+      <h2 id="titulo-calculadora">Calculadora de ingesta recomendada</h2>
+      <p>Calcula tu IMC y una porción diaria orientativa de tejocote según tu peso y tu actividad.</p>
+    </div>
+
+    <div class="calc">
+      <!-- Formulario -->
+      <form class="panel revelar" id="formCalc" novalidate>
+        <div class="aviso" id="aviso" role="alert" aria-live="polite"></div>
+
+        <div class="campo">
+          <label for="peso">Peso (kg)</label>
+          <input type="number" id="peso" name="peso" min="20" max="250" step="0.1" inputmode="decimal" placeholder="Ej. 65" aria-describedby="ayuda-peso">
+          <span class="ayuda" id="ayuda-peso">Entre 20 y 250 kg.</span>
+        </div>
+
+        <div class="campo">
+          <label for="estatura">Estatura (cm)</label>
+          <input type="number" id="estatura" name="estatura" min="100" max="230" step="1" inputmode="numeric" placeholder="Ej. 165" aria-describedby="ayuda-estatura">
+          <span class="ayuda" id="ayuda-estatura">Entre 100 y 230 cm.</span>
+        </div>
+
+        <div class="campo">
+          <label for="edad">Edad (años)</label>
+          <input type="number" id="edad" name="edad" min="12" max="100" step="1" inputmode="numeric" placeholder="Ej. 30" aria-describedby="ayuda-edad">
+          <span class="ayuda" id="ayuda-edad">Entre 12 y 100 años.</span>
+        </div>
+
+        <div class="campo">
+          <label for="actividad">Nivel de actividad física</label>
+          <select id="actividad" name="actividad">
+            <option value="">Selecciona una opción</option>
+            <option value="sedentario">Sedentario (poco o ningún ejercicio)</option>
+            <option value="ligero">Ligero (1–3 días por semana)</option>
+            <option value="moderado">Moderado (3–5 días por semana)</option>
+            <option value="activo">Activo (6–7 días por semana)</option>
+          </select>
+        </div>
+
+        <button type="submit" class="boton boton--naranja foco">Calcular</button>
+      </form>
+
+      <!-- Resultado -->
+      <div class="panel resultado" id="resultado" aria-live="polite">
+        <div class="imc-caja" id="imcCaja">
+          <strong id="imcValor">—</strong>
+          <span id="imcTexto">Tu IMC aparecerá aquí</span>
+        </div>
+
+        <p class="rango" id="rangoTexto">— g al día <small>Ingesta orientativa de tejocote</small></p>
+        <p id="piezasTexto" style="margin:0;font-weight:700;color:var(--texto-suave);">— piezas aproximadas</p>
+
+        <div class="barra" role="progressbar" aria-valuemin="0" aria-valuemax="150" aria-valuenow="0" aria-label="Porción diaria respecto al máximo orientativo de 150 g" id="barra">
+          <div class="barra__relleno" id="barraRelleno"></div>
+        </div>
+
+        <div class="mensaje" id="mensaje">Completa el formulario y presiona «Calcular» para ver tu resultado.</div>
+
+        <p class="descargo">Esta calculadora es una <strong>orientación general</strong> con fines educativos y no sustituye la recomendación de un médico o nutriólogo. Si tienes alguna condición de salud, embarazo o tomas medicamentos, consulta a un profesional antes de cambiar tu alimentación.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PREGUNTAS FRECUENTES ================= -->
+<section class="seccion" id="preguntas" aria-labelledby="titulo-preguntas">
+  <div class="contenedor">
+    <div class="intro revelar">
+      <span class="etiqueta">Dudas comunes</span>
+      <h2 id="titulo-preguntas">Preguntas frecuentes</h2>
+    </div>
+
+    <div class="acordeon revelar">
+      <details>
+        <summary>¿Se puede comer la cáscara?</summary>
+        <p>Sí. La cáscara es comestible y concentra buena parte de la fibra y los antioxidantes. Basta con lavar bien el fruto. En preparaciones como el ponche o el ate se suele pelar por textura y sabor, pero no es obligatorio.</p>
+      </details>
+
+      <details>
+        <summary>¿Cuántas piezas al día se recomiendan?</summary>
+        <p>Como referencia general para un adulto, entre 50 y 150 g al día, es decir, unas 3 a 10 piezas de 15 g. La cantidad exacta depende de tu peso, tu actividad y el resto de tu alimentación; puedes usar la calculadora de esta página como guía.</p>
+      </details>
+
+      <details>
+        <summary>¿Quién debe moderar su consumo?</summar}
+
+// =========================================================
+// 5. Validación y cálculo al enviar el formulario
+// =========================================================
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  limpiarAviso();
+
+  // Leer valores
+  const peso = parseFloat(document.getElementById('peso').value);
+  const estatura = parseFloat(document.getElementById('estatura').value);
+  const edad = parseInt(document.getElementById('edad').value, 10);
+  const actividad = document.getElementById('actividad').value;
+
+  // --- Validaciones con mensajes amables ---
+  if (isNaN(peso) || isNaN(estatura) || isNaN(edad) || !actividad) {
+    mostrarAviso('Falta algún dato: completa peso, estatura, edad y nivel de actividad para calcular.');
+    return;
+  }
+  if (peso < 20 || peso > 250) {
+    mostrarAviso('El peso debe estar entre 20 y 250 kg. Revisa el valor e inténtalo de nuevo.');
+    return;
+  }
+  if (estatura < 100 || estatura > 230) {
+    mostrarAviso('La estatura debe estar entre 100 y 230 cm. Revisa el valor e inténtalo de nuevo.');
+    return;
+  }
+  if (edad < 12 || edad > 100) {
+    mostrarAviso('La edad debe estar entre 12 y 100 años. Revisa el valor e inténtalo de nuevo.');
+    return;
+  }
+
+  // --- IMC = peso (kg) / estatura (m)^2 ---
+  const estaturaM = estatura / 100;
+  const imc = peso / (estaturaM * estaturaM);
+  const clasificacion = clasificarIMC(imc);
+
+  imcValor.textContent = imc.toFixed(1);
+  imcTexto.textContent = 'IMC · ' + clasificacion.texto;
+  imcCaja.className = 'imc-caja ' + clasificacion.clase;
+
+  // --- Ingesta orientativa de tejocote ---
+  // Base: 2 g por kg de peso, ajustada por actividad, dentro de 50–150 g.
+  let base = peso * 2;
+  base *= FACTOR_ACTIVIDAD[actividad];
+
+  // Ajustes por IMC: menos si hay sobrepeso u obesidad, más si hay bajo peso
+  if (clasificacion.texto === 'Sobrepeso') base *= 0.9;
+  if (clasificacion.texto === 'Obesidad') base *= 0.8;
+  if (clasificacion.texto === 'Bajo peso') base *= 1.1;
+
+  // Ajuste por edad: los adultos mayores suelen necesitar porciones algo menores
+  if (edad >= 65) base *= 0.9;
+
+  // Rango mínimo y máximo razonable para adultos
+  let minimo = Math.round(base * 0.8);
+  let maximo = Math.round(base * 1.2);
+  minimo = Math.max(50, Math.min(150, minimo));
+  maximo = Math.max(50, Math.min(150, maximo));
+  if (minimo > maximo) { const t = minimo; minimo = maximo; maximo = t; }
+
+  const piezasMin = Math.round(minimo / PESO_PIEZA);
+  const piezasMax = Math.round(maximo / PESO_PIEZA);
+
+  rangoTexto.innerHTML = minimo + '–' + maximo + ' g al día <small>Ingesta orientativa de tejocote</small>';
+  piezasTexto.textContent = 'Equivale a unas ' + piezasMin + ' a ' + piezasMax + ' piezas de 15 g';
+
+  // --- Barra de progreso (respecto al máximo orientativo de 150 g) ---
+  const porcentaje = Math.min(100, Math.round((maximo / 150) * 100));
+  barraRelleno.style.width = porcentaje + '%';
+  barra.setAttribute('aria-valuenow', String(maximo));
+
+  // --- Mensaje personalizado ---
+  let texto = '';
+  if (clasificacion.texto === 'Bajo peso') {
+    texto = 'Tu IMC indica bajo peso. El tejocote puede sumar nutrientes, pero conviene que un profesional revise tu alimentación completa.';
+  } else if (clasificacion.texto === 'Peso normal') {
+    texto = 'Tu IMC está en el rango normal. Mantén una dieta variada y disfruta el tejocote como parte de ella.';
+  } else if (clasificacion.texto === 'Sobrepeso') {
+    texto = 'Tu IMC indica sobrepeso. El tejocote es un buen aliado por su fibra y pocas calorías; acompáñalo de actividad física regular.';
+  } else {
+    texto = 'Tu IMC indica obesidad. Consulta a un médico o nutriólogo para un plan personalizado; el tejocote puede formar parte de una alimentación equilibrada.';
+  }
+  if (actividad === 'activo') {
+    texto += ' Con tu nivel de actividad, puedes ubicarte en la parte alta del rango.';
+  } else if (actividad === 'sedentario') {
+    texto += ' Con actividad sedentaria, quédate en la parte baja del rango.';
+  }
+  mensaje.textContent = texto;
+
+  // --- Mostrar la tarjeta animada ---
+  resultado.classList.add('visible');
+  resultado.scrollIntoView({ behavior: 'smooth', block: 'center' });
+});
+</script>
+</body>
+</html>
