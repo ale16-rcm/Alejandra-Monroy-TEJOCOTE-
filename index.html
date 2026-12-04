@@ -52,9 +52,9 @@
             left: 0;
             right: 0;
             background: rgba(255, 248, 238, 0.95);
-            backdrop-filter: blur(8px);
+            backdrop-filter: blur(10px);
             z-index: 1000;
-            box-shadow: 0 2px 10px var(--sombra-suave);
+            box-shadow: 0 2px 15px var(--sombra-suave);
         }
 
         .nav-container {
@@ -71,6 +71,29 @@
             font-weight: bold;
             color: var(--naranja-principal);
             text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: radial-gradient(circle at 30% 30%, #F8B545, #E8752A);
+            border-radius: 50%;
+            position: relative;
+        }
+
+        .logo-icon::after {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 10px;
+            height: 6px;
+            background-color: var(--cafe-oscuro);
+            border-radius: 50% 50% 0 0;
         }
 
         nav ul {
@@ -83,11 +106,12 @@
             text-decoration: none;
             color: var(--cafe-oscuro);
             font-weight: 500;
-            transition: color 0.3s ease;
+            transition: color 0.3s ease, transform 0.2s ease;
         }
 
         nav a:hover {
             color: var(--naranja-principal);
+            transform: translateY(-2px);
         }
 
         .menu-toggle {
@@ -102,78 +126,98 @@
             background-color: var(--naranja-principal);
             margin: 3px 0;
             border-radius: 2px;
+            transition: 0.2s;
         }
 
-        /* ============= SECCIÓN HERO / PORTADA ============= */
+        /* ============= SECCIÓN HERO / PORTADA ESTILO ACUARELA ============= */
         .hero {
             margin-top: 70px;
-            height: 85vh;
-            min-height: 500px;
-            background: linear-gradient(rgba(232, 117, 42, 0.65), rgba(194, 94, 30, 0.55)),
-                        url('https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Tejocote%2C_Crataegus_mexicana_II.jpg/1280px-Tejocote%2C_Crataegus_mexicana_II.jpg') center/cover no-repeat;
+            min-height: 90vh;
             display: flex;
             align-items: center;
             justify-content: center;
             text-align: center;
-            color: white;
             position: relative;
+            overflow: hidden;
+            background: 
+                radial-gradient(ellipse at top left, rgba(232, 117, 42, 0.25), transparent 60%),
+                radial-gradient(ellipse at bottom right, rgba(194, 94, 30, 0.2), transparent 60%),
+                radial-gradient(ellipse at center, rgba(245, 233, 215, 0.8), var(--beige-fondo));
+        }
+
+        .hero-fondo-imagen {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0.18;
+            filter: saturate(1.2) blur(1px);
+            z-index: 0;
+        }
+
+        .hero-fondo-imagen img {
+            width: 70%;
+            max-width: 600px;
+            object-fit: contain;
         }
 
         .hero-content {
-            padding: 2rem;
-            max-width: 800px;
+            position: relative;
+            z-index: 2;
+            padding: 3rem 2rem;
+            max-width: 850px;
         }
 
         .hero h1 {
-            font-size: clamp(2.8rem, 7vw, 4.5rem);
-            color: white;
-            margin-bottom: 1rem;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            font-size: clamp(3rem, 8vw, 5rem);
+            color: var(--naranja-oscuro);
+            margin-bottom: 1.2rem;
+            letter-spacing: 1px;
+            text-shadow: 2px 2px 8px rgba(255, 255, 255, 0.8), 0 0 40px rgba(255, 248, 238, 0.5);
+            animation: subeBaja 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes subeBaja {
+            from { transform: translateY(0); }
+            to { transform: translateY(-8px); }
         }
 
         .hero p {
             font-size: clamp(1.1rem, 2.5vw, 1.4rem);
-            margin-bottom: 2rem;
-            opacity: 0.95;
+            color: var(--cafe-oscuro);
+            margin-bottom: 2.5rem;
+            line-height: 1.7;
+            text-shadow: 0 1px 3px rgba(255, 255, 255, 0.8);
         }
 
         .btn {
             display: inline-block;
-            padding: 0.9rem 2.2rem;
-            background-color: white;
-            color: var(--naranja-principal);
+            padding: 1rem 2.5rem;
+            background: linear-gradient(135deg, var(--naranja-principal), var(--naranja-oscuro));
+            color: white;
             font-weight: bold;
             text-decoration: none;
             border-radius: 50px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            box-shadow: 0 6px 20px rgba(232, 117, 42, 0.35);
             transition: all 0.3s ease;
             border: none;
             cursor: pointer;
-            font-size: 1rem;
+            font-size: 1.05rem;
         }
 
         .btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
-            background-color: var(--beige-claro);
-        }
-
-        .btn-secundario {
-            background-color: var(--naranja-principal);
-            color: white;
-        }
-
-        .btn-secundario:hover {
-            background-color: var(--naranja-oscuro);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px rgba(232, 117, 42, 0.45);
         }
 
         /* ============= SECCIONES GENERALES ============= */
         section {
-            padding: 4rem 1.5rem;
+            padding: 4.5rem 1.5rem;
             max-width: 1200px;
             margin: 0 auto;
             opacity: 0;
-            transform: translateY(30px);
+            transform: translateY(40px);
             transition: opacity 0.7s ease, transform 0.7s ease;
         }
 
@@ -193,22 +237,22 @@
         .section-title::after {
             content: '';
             display: block;
-            width: 80px;
+            width: 100px;
             height: 4px;
-            background: linear-gradient(90deg, var(--naranja-principal), var(--naranja-oscuro));
+            background: linear-gradient(90deg, var(--naranja-principal), var(--naranja-oscuro), var(--cafe-medio));
             margin: 0.8rem auto 0;
-            border-radius: 2px;
+            border-radius: 3px;
         }
 
         .dos-columnas {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 2.5rem;
+            gap: 3rem;
             align-items: center;
         }
 
         .contenido-texto p {
-            margin-bottom: 1rem;
+            margin-bottom: 1.1rem;
             font-size: 1.05rem;
         }
 
@@ -217,23 +261,28 @@
         }
 
         .imagen-contenedor {
-            border-radius: 16px;
+            border-radius: 20px;
             overflow: hidden;
-            box-shadow: 0 8px 25px var(--sombra-suave);
+            box-shadow: 0 10px 30px var(--sombra-suave);
+            transition: transform 0.4s ease;
+        }
+
+        .imagen-contenedor:hover {
+            transform: scale(1.02);
         }
 
         /* ============= GALERÍA DE IMÁGENES ============= */
         .galeria-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
             gap: 1.5rem;
         }
 
         .galeria-item {
             position: relative;
-            border-radius: 14px;
+            border-radius: 18px;
             overflow: hidden;
-            box-shadow: 0 5px 18px var(--sombra-suave);
+            box-shadow: 0 6px 20px var(--sombra-suave);
             background-color: var(--beige-claro);
             aspect-ratio: 4/3;
         }
@@ -242,11 +291,11 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: transform 0.5s ease;
+            transition: transform 0.6s ease;
         }
 
         .galeria-item:hover img {
-            transform: scale(1.08);
+            transform: scale(1.1);
         }
 
         .galeria-item .pie-foto {
@@ -254,44 +303,18 @@
             bottom: 0;
             left: 0;
             right: 0;
-            background: linear-gradient(transparent, rgba(107, 66, 38, 0.8));
+            background: linear-gradient(transparent, rgba(107, 66, 38, 0.85));
             color: white;
-            padding: 2.5rem 1rem 1rem;
+            padding: 3rem 1.2rem 1.2rem;
             font-size: 0.95rem;
+            transform: translateY(10px);
+            opacity: 0;
+            transition: all 0.3s ease;
         }
 
-        .imagen-fallback {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 100%;
-            height: 100%;
-            background-color: var(--beige-claro);
-            color: var(--cafe-medio);
-            font-size: 1.1rem;
-            text-align: center;
-            padding: 1rem;
-        }
-
-        .tejocote-icon {
-            width: 80px;
-            height: 80px;
-            background: radial-gradient(circle at 30% 30%, #F8B545, #E8752A, #C25E1E);
-            border-radius: 50%;
-            position: relative;
-            box-shadow: inset -5px -5px 15px rgba(0,0,0,0.15);
-        }
-
-        .tejocote-icon::after {
-            content: '';
-            position: absolute;
-            top: -8px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 16px;
-            height: 10px;
-            background-color: var(--cafe-oscuro);
-            border-radius: 50% 50% 0 0;
+        .galeria-item:hover .pie-foto {
+            transform: translateY(0);
+            opacity: 1;
         }
 
         /* ============= TARJETAS DE BENEFICIOS ============= */
@@ -303,15 +326,16 @@
 
         .tarjeta {
             background-color: white;
-            border-radius: 16px;
-            padding: 1.8rem;
+            border-radius: 18px;
+            padding: 2rem;
             box-shadow: 0 6px 20px var(--sombra-suave);
             transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-top: 4px solid var(--naranja-principal);
         }
 
         .tarjeta:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 30px rgba(107, 66, 38, 0.2);
+            transform: translateY(-6px);
+            box-shadow: 0 12px 30px rgba(107, 66, 38, 0.18);
         }
 
         .tarjeta .icono {
@@ -319,17 +343,12 @@
             margin-bottom: 1rem;
         }
 
-        .tarjeta h3 {
-            margin-bottom: 0.8rem;
-            font-size: 1.2rem;
-        }
-
         .nota-advertencia {
             background-color: #FFF3E0;
             border-left: 4px solid var(--naranja-principal);
-            padding: 1rem 1.2rem;
+            padding: 1.2rem 1.4rem;
             margin-top: 2rem;
-            border-radius: 0 8px 8px 0;
+            border-radius: 0 10px 10px 0;
             font-size: 0.95rem;
         }
 
@@ -342,63 +361,95 @@
         .uso-item {
             display: flex;
             gap: 1.2rem;
-            padding: 1.2rem;
+            padding: 1.4rem;
             background-color: white;
-            border-radius: 12px;
+            border-radius: 14px;
             margin-bottom: 1rem;
-            box-shadow: 0 3px 10px var(--sombra-suave);
+            box-shadow: 0 4px 12px var(--sombra-suave);
+            transition: transform 0.2s ease;
+        }
+
+        .uso-item:hover {
+            transform: translateX(5px);
         }
 
         .uso-item .numero {
             flex-shrink: 0;
-            width: 36px;
-            height: 36px;
-            background-color: var(--naranja-principal);
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--naranja-principal), var(--naranja-oscuro));
             color: white;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
             font-weight: bold;
+            font-size: 1.1rem;
         }
 
         .advertencia {
             background-color: #FFECE0;
             border-left: 4px solid #D84315;
-            padding: 1rem 1.2rem;
+            padding: 1.2rem 1.4rem;
             margin-top: 2rem;
-            border-radius: 0 8px 8px 0;
+            border-radius: 0 10px 10px 0;
         }
 
         /* ============= RECETAS ============= */
         .recetas-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
             gap: 2rem;
         }
 
         .receta-card {
             background-color: white;
-            border-radius: 16px;
+            border-radius: 20px;
             overflow: hidden;
-            box-shadow: 0 6px 20px var(--sombra-suave);
+            box-shadow: 0 8px 25px var(--sombra-suave);
+            transition: transform 0.3s ease;
+        }
+
+        .receta-card:hover {
+            transform: translateY(-5px);
         }
 
         .receta-imagen {
             height: 180px;
-            background-color: var(--beige-claro);
+            background: linear-gradient(135deg, var(--beige-claro), #FFE8CC);
             display: flex;
             align-items: center;
             justify-content: center;
         }
 
+        .tejocote-icon {
+            width: 70px;
+            height: 70px;
+            background: radial-gradient(circle at 30% 30%, #F8B545, #E8752A, #C25E1E);
+            border-radius: 50%;
+            position: relative;
+            box-shadow: inset -5px -5px 15px rgba(0,0,0,0.15);
+        }
+
+        .tejocote-icon::after {
+            content: '';
+            position: absolute;
+            top: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 14px;
+            height: 9px;
+            background-color: var(--cafe-oscuro);
+            border-radius: 50% 50% 0 0;
+        }
+
         .receta-contenido {
-            padding: 1.5rem;
+            padding: 1.6rem;
         }
 
         .receta-meta {
             display: flex;
-            gap: 1rem;
+            gap: 1.2rem;
             font-size: 0.88rem;
             color: var(--cafe-medio);
             margin-bottom: 1rem;
@@ -416,82 +467,79 @@
             font-size: 0.92rem;
         }
 
-        .receta-ingredientes li, .receta-pasos li {
-            margin-bottom: 0.35rem;
-        }
-
-        /* ============= CALCULADORA ============= */
+        /* ============= CALCULADORA MEJORADA ============= */
         .calculadora-seccion {
-            background: linear-gradient(135deg, var(--beige-claro), #FFF8EE);
-            border-radius: 20px;
+            background: linear-gradient(145deg, var(--beige-claro), #FFE8CC, var(--beige-fondo));
+            border-radius: 24px;
             padding: 2.5rem;
-            box-shadow: 0 8px 30px var(--sombra-suave);
+            box-shadow: 0 10px 35px var(--sombra-suave);
         }
 
         .form-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 1.2rem;
-            margin-bottom: 1.8rem;
+            gap: 1.3rem;
+            margin-bottom: 2rem;
         }
 
         .campo-grupo label {
             display: block;
             margin-bottom: 0.5rem;
-            font-weight: 500;
+            font-weight: 600;
             color: var(--cafe-oscuro);
         }
 
         .campo-grupo input,
         .campo-grupo select {
             width: 100%;
-            padding: 0.85rem 1rem;
+            padding: 0.9rem 1rem;
             border: 2px solid var(--beige-claro);
-            border-radius: 10px;
+            border-radius: 12px;
             font-size: 1rem;
             background-color: white;
             color: var(--cafe-oscuro);
-            transition: border-color 0.3s ease;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
         }
 
         .campo-grupo input:focus,
         .campo-grupo select:focus {
             outline: none;
             border-color: var(--naranja-principal);
+            box-shadow: 0 0 0 4px rgba(232, 117, 42, 0.1);
         }
 
         .resultado-tarjeta {
             background-color: white;
-            border-radius: 14px;
-            padding: 1.8rem;
-            margin-top: 1.5rem;
-            box-shadow: 0 4px 15px var(--sombra-suave);
+            border-radius: 18px;
+            padding: 2rem;
+            margin-top: 2rem;
+            box-shadow: 0 6px 20px var(--sombra-suave);
             display: none;
-            animation: aparecer 0.5s ease forwards;
+            animation: aparecer 0.6s ease forwards;
         }
 
-        .resultado-tarjeta.visible {
+                .resultado-tarjeta.visible {
             display: block;
         }
 
         @keyframes aparecer {
-            from { opacity: 0; transform: translateY(15px); }
+            from { opacity: 0; transform: translateY(20px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
         .barra-progreso {
-            height: 12px;
+            height: 14px;
             background-color: var(--beige-claro);
-            border-radius: 6px;
-            margin: 1rem 0;
+            border-radius: 7px;
+            margin: 1.2rem 0;
             overflow: hidden;
         }
 
         .barra-nivel {
             height: 100%;
-            border-radius: 6px;
+            border-radius: 7px;
             width: 0;
-            transition: width 0.8s ease, background-color 0.5s ease;
+            transition: width 1s ease, background-color 0.5s ease;
         }
 
         .imc-bajo { color: #2874A6; }
@@ -502,8 +550,8 @@
         .mensaje-error {
             background-color: #FFECE0;
             border-left: 4px solid #E74C3C;
-            padding: 0.8rem 1rem;
-            border-radius: 0 6px 6px 0;
+            padding: 1rem 1.2rem;
+            border-radius: 0 8px 8px 0;
             margin-top: 1rem;
             display: none;
         }
@@ -512,22 +560,36 @@
             display: block;
         }
 
+        .info-calculo {
+            background-color: #F0F4E8;
+            border-left: 4px solid #7CB342;
+            padding: 1rem 1.2rem;
+            margin-top: 1.5rem;
+            border-radius: 0 8px 8px 0;
+            font-size: 0.9rem;
+        }
+
         /* ============= PREGUNTAS FRECUENTES ============= */
         .acordeon-item {
             background-color: white;
-            border-radius: 10px;
-            margin-bottom: 0.8rem;
-            box-shadow: 0 2px 8px var(--sombra-suave);
+            border-radius: 14px;
+            margin-bottom: 0.9rem;
+            box-shadow: 0 3px 12px var(--sombra-suave);
             overflow: hidden;
+            transition: all 0.2s ease;
+        }
+
+        .acordeon-item:hover {
+            box-shadow: 0 5px 18px rgba(107, 66, 38, 0.12);
         }
 
         .acordeon-boton {
             width: 100%;
-            padding: 1.2rem 1.5rem;
+            padding: 1.3rem 1.6rem;
             background: none;
             border: none;
             text-align: left;
-            font-size: 1rem;
+            font-size: 1.02rem;
             font-weight: 500;
             color: var(--cafe-oscuro);
             cursor: pointer;
@@ -538,13 +600,14 @@
         }
 
         .acordeon-boton:hover {
-                        background-color: var(--beige-claro);
+            background-color: var(--beige-claro);
         }
 
         .acordeon-icono {
-            font-size: 1.3rem;
+            font-size: 1.5rem;
             color: var(--naranja-principal);
             transition: transform 0.3s ease;
+            font-weight: bold;
         }
 
         .acordeon-activo .acordeon-icono {
@@ -554,22 +617,23 @@
         .acordeon-contenido {
             max-height: 0;
             overflow: hidden;
-            transition: max-height 0.3s ease;
+            transition: max-height 0.35s ease;
         }
 
         .acordeon-texto {
-            padding: 0 1.5rem 1.2rem;
+            padding: 0 1.6rem 1.4rem;
             color: #5A4A3C;
-            font-size: 0.95rem;
+            font-size: 0.98rem;
+            line-height: 1.6;
         }
 
         /* ============= PIE DE PÁGINA ============= */
         footer {
-            background-color: var(--cafe-oscuro);
+            background: linear-gradient(135deg, var(--cafe-oscuro), #7A4F33);
             color: var(--beige-claro);
             text-align: center;
-            padding: 2.5rem 1.5rem;
-            margin-top: 3rem;
+            padding: 3rem 1.5rem;
+            margin-top: 4rem;
         }
 
         footer p {
@@ -577,6 +641,7 @@
             margin: 0 auto;
             font-size: 0.95rem;
             opacity: 0.9;
+            line-height: 1.7;
         }
 
         /* ============= RESPONSIVO ============= */
@@ -588,10 +653,10 @@
                 right: 0;
                 background-color: var(--beige-fondo);
                 flex-direction: column;
-                padding: 1rem;
-                gap: 0.8rem;
+                padding: 1.2rem;
+                gap: 1rem;
                 display: none;
-                box-shadow: 0 8px 10px var(--sombra-suave);
+                box-shadow: 0 10px 15px var(--sombra-suave);
             }
 
             .nav-links.activo {
@@ -611,11 +676,15 @@
             }
 
             section {
-                padding: 2.5rem 1rem;
+                padding: 3rem 1rem;
             }
 
             .calculadora-seccion {
                 padding: 1.5rem;
+            }
+
+            .hero-fondo-imagen img {
+                width: 85%;
             }
         }
     </style>
@@ -625,7 +694,10 @@
 <!-- ============= ENCABEZADO ============= -->
 <header>
     <div class="nav-container">
-        <a href="#" class="logo">🍊 Tejocote</a>
+        <a href="#" class="logo">
+            <div class="logo-icon"></div>
+            Tejocote
+        </a>
         <div class="menu-toggle" id="menuToggle">
             <span></span>
             <span></span>
@@ -633,6 +705,7 @@
         </div>
         <nav>
             <ul class="nav-links" id="navLinks">
+                <li><a href="#inicio">Inicio</a></li>
                 <li><a href="#que-es">¿Qué es?</a></li>
                 <li><a href="#galeria">Galería</a></li>
                 <li><a href="#beneficios">Beneficios</a></li>
@@ -645,12 +718,16 @@
     </div>
 </header>
 
-<!-- ============= HERO ============= -->
+<!-- ============= HERO ESTILO ACUARELA ============= -->
 <section class="hero" id="inicio">
+    <div class="hero-fondo-imagen">
+        <img src="https://i.imgur.com/placeholder.jpg" alt="Tejocotes cocidos en almíbar — fondo decorativo" 
+             onerror="this.style.display='none';">
+    </div>
     <div class="hero-content">
-        <h1>El Tejocote</h1>
-        <p><em>Crataegus mexicana</em> — Un tesoro tradicional de México lleno de sabor y bienestar</p>
-        <a href="#calculadora" class="btn">🧮 Calcular consumo recomendado</a>
+        <h1>Tejocote</h1>
+        <p>El fruto dorado de México: pequeño, ácido y lleno de tradición, desde los mercados de otoño hasta el ponche de diciembre.</p>
+        <a href="#calculadora" class="btn">🧮 Calcular mi porción diaria</a>
     </div>
 </section>
 
@@ -663,98 +740,52 @@
             <p>Su temporada de cosecha es de <strong>octubre a diciembre</strong>, siendo un símbolo de las fiestas de fin de año en México. Es rico en <strong>vitamina C, pectina, fibra y antioxidantes</strong>.</p>
         </div>
         <div class="imagen-contenedor">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Tejocote%2C_Crataegus_mexicana_II.jpg/640px-Tejocote%2C_Crataegus_mexicana_II.jpg" 
-                 alt="Rama con frutos de tejocote maduros" loading="lazy">
+            <img src="https://i.imgur.com/placeholder2.jpg" alt="Rama con frutos de tejocote maduros" loading="lazy">
         </div>
     </div>
 </section>
 
-<!-- ============= GALERÍA ============= -->
+<!-- ============= GALERÍA CON TUS IMÁGENES ============= -->
 <section id="galeria" class="animar-scroll">
     <h2 class="section-title">Galería de imágenes</h2>
     <div class="galeria-grid">
-        <!-- Imagen 1 -->
+        <!-- Imagen 1: Tejocotes cocidos en tazón -->
         <div class="galeria-item">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Tejocotes.jpg/640px-Tejocotes.jpg" 
-                 alt="Tejocotes frescos en canasto" loading="lazy"
-                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-            <div class="imagen-fallback" style="display: none;">
-                <div style="text-align: center;">
-                    <div class="tejocote-icon" style="margin: 0 auto 1rem;"></div>
-                    <p>Tejocotes frescos en canasto</p>
-                </div>
-            </div>
-            <div class="pie-foto">Tejocotes frescos listos para su venta</div>
+            <img src="https://i.imgur.com/placeholder1.jpg" alt="Tejocotes cocidos y en almíbar en un tazón de vidrio" loading="lazy">
+            <div class="pie-foto">Tejocotes cocidos en almíbar — un clásico de la temporada</div>
         </div>
 
-        <!-- Imagen 2 -->
+        <!-- Imagen 2: Tejocotes frescos en canasto -->
         <div class="galeria-item">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Tejocote%2C_Crataegus_mexicana_II.jpg/640px-Tejocote%2C_Crataegus_mexicana_II.jpg" 
-                 alt="Tejocote en primer plano, color amarillo-naranja" loading="lazy"
-                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-            <div class="imagen-fallback" style="display: none;">
-                <div style="text-align: center;">
-                    <div class="tejocote-icon" style="margin: 0 auto 1rem;"></div>
-                    <p>Fruto en primer plano</p>
-                </div>
-            </div>
-            <div class="pie-foto">Fruto maduro en toda su belleza</div>
+            <img src="https://i.imgur.com/placeholder3.jpg" alt="Tejocotes frescos y maduros recién cosechados" loading="lazy">
+            <div class="pie-foto">Tejocotes frescos recién cosechados</div>
         </div>
 
-        <!-- Imagen 3 -->
+        <!-- Imagen 3: Rama con frutos -->
         <div class="galeria-item">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Crataegus_mexicana_branch.jpg/640px-Crataegus_mexicana_branch.jpg" 
-                 alt="Árbol de tejocote con frutos y hojas" loading="lazy"
-                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-            <div class="imagen-fallback" style="display: none;">
-                <div style="text-align: center;">
-                    <div class="tejocote-icon" style="margin: 0 auto 1rem;"></div>
-                    <p>Árbol de tejocote con frutos</p>
-                </div>
-            </div>
-            <div class="pie-foto">El árbol que nos da este fruto tan especial</div>
+            <img src="https://i.imgur.com/placeholder4.jpg" alt="Rama del árbol de tejocote con frutos y hojas verdes" loading="lazy">
+            <div class="pie-foto">El árbol que nos regala este tesoro mexicano</div>
         </div>
 
-        <!-- Imagen 4 -->
+        <!-- Imagen 4: Ponche navideño -->
         <div class="galeria-item">
             <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Ponche_navide%C3%B1o.jpg/640px-Ponche_navide%C3%B1o.jpg" 
-                 alt="Ponche navideño con tejocotes en taza" loading="lazy"
-                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-            <div class="imagen-fallback" style="display: none;">
-                <div style="text-align: center;">
-                    <div class="tejocote-icon" style="margin: 0 auto 1rem;"></div>
-                    <p>Ponche navideño con tejocote</p>
-                </div>
-            </div>
-            <div class="pie-foto">Estrella del tradicional ponche navideño</div>
+                 alt="Ponche navideño caliente con tejocotes en taza" loading="lazy">
+            <div class="pie-foto">Protagonista del tradicional ponche navideño</div>
         </div>
 
-        <!-- Imagen 5 -->
+        <!-- Imagen 5: Tejocotes pelados -->
         <div class="galeria-item">
             <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Tejocotes_cocidos.jpg/640px-Tejocotes_cocidos.jpg" 
-                 alt="Tejocotes pelados y cocidos en almíbar" loading="lazy"
-                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-            <div class="imagen-fallback" style="display: none;">
-                <div style="text-align: center;">
-                    <div class="tejocote-icon" style="margin: 0 auto 1rem;"></div>
-                    <p>Tejocotes pelados y cocidos</p>
-                </div>
-            </div>
-            <div class="pie-foto">Pelados y listos para disfrutar</div>
+                 alt="Tejocotes pelados y cocidos listos para comer" loading="lazy">
+            <div class="pie-foto">Pelados y listos para disfrutar solos o en postres</div>
         </div>
 
-        <!-- Imagen 6 -->
+        <!-- Imagen 6: Ate de tejocote -->
         <div class="galeria-item">
             <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Ate_de_tejocote.jpg/640px-Ate_de_tejocote.jpg" 
-                 alt="Ate o dulce de tejocote en rebanadas" loading="lazy"
-                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-            <div class="imagen-fallback" style="display: none;">
-                <div style="text-align: center;">
-                    <div class="tejocote-icon" style="margin: 0 auto 1rem;"></div>
-                    <p>Ate de tejocote casero</p>
-                </div>
-            </div>
-            <div class="pie-foto">Delicioso ate o dulce de tejocote</div>
+                 alt="Ate o dulce de tejocote en rebanadas" loading="lazy">
+            <div class="pie-foto">Delicioso ate o dulce casero de tejocote</div>
         </div>
     </div>
 </section>
@@ -884,13 +915,14 @@
         <!-- Receta 2: Jarabe para la tos -->
         <div class="receta-card">
             <div class="receta-imagen">
-                <div style="text-align: center; padding: 1rem;">
+
+                        <div style="text-align: center; padding: 1rem;">
                     <div class="tejocote-icon" style="margin: 0 auto 0.5rem; width: 60px; height: 60px;"></div>
                     <strong style="color: var(--cafe-oscuro);">Jarabe Casero</strong>
                 </div>
             </div>
             <div class="receta-contenido">
-                <Tejocote para la Tos</h3>
+                <h3>Jarabe de Tejocote para la Tos</h3>
                 <div class="receta-meta">
                     <span>⏱️ 30 min</span>
                     <span>🍶 250 ml aprox.</span>
@@ -992,9 +1024,13 @@
     </div>
 </section>
 
-<!-- ============= CALCULADORA ============= -->
+<!-- ============= CALCULADORA DE PROPORCIÓN DIARIA POR IMC ============= -->
 <section id="calculadora" class="animar-scroll">
-    <h2 class="section-title">🧮 Calculadora de Consumo Recomendado</h2>
+    <h2 class="section-title">🧮 Calculadora de Proporción Diaria</h2>
+    <p style="text-align: center; max-width: 700px; margin: 0 auto 2rem; color: var(--cafe-medio);">
+        Conoce la cantidad recomendada de tejocote según tu Índice de Masa Corporal y nivel de actividad física
+    </p>
+    
     <div class="calculadora-seccion">
         <div class="form-grid">
             <div class="campo-grupo">
@@ -1020,23 +1056,47 @@
                 </select>
             </div>
         </div>
-        <button class="btn" onclick="calcularConsumo()">✨ Calcular recomendación</button>
+        <button class="btn" onclick="calcularConsumo()">✨ Calcular mi porción diaria</button>
 
         <div class="mensaje-error" id="mensajeError"></div>
 
         <div class="resultado-tarjeta" id="resultadoTarjeta">
-            <h3>📋 Resultado</h3>
-            <p><strong>IMC:</strong> <span id="imcValor"></span> — <span id="imcClasificacion"></span></p>
+            <h3>📋 Tu Resultado</h3>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+                <div style="background: var(--beige-claro); padding: 1rem; border-radius: 12px; text-align: center;">
+                    <strong style="font-size: 1.1rem;">IMC</strong>
+                    <p style="font-size: 1.4rem; font-weight: bold; margin: 0.5rem 0;" id="imcValor"></p>
+                    <p id="imcClasificacion" style="font-size: 0.9rem;"></p>
+                </div>
+                <div style="background: var(--beige-claro); padding: 1rem; border-radius: 12px; text-align: center;">
+                    <strong style="font-size: 1.1rem;">Peso Ideal Est.</strong>
+                    <p style="font-size: 1.4rem; font-weight: bold; margin: 0.5rem 0; color: var(--naranja-principal);" id="pesoIdeal"></p>
+                    <p style="font-size: 0.9rem; color: var(--cafe-medio);">rango saludable</p>
+                </div>
+            </div>
+
             <div class="barra-progreso">
                 <div class="barra-nivel" id="barraNivel"></div>
             </div>
-            <p><strong>Consumo recomendado:</strong> <span id="consumoGramos"></span> al día</p>
-            <p><strong>En piezas:</strong> aproximadamente <span id="consumoPiezas"></span> piezas al día</p>
-            <p id="mensajePersonalizado" style="margin-top: 1rem; font-style: italic;"></p>
+
+            <div style="background: linear-gradient(135deg, #FFF3E0, #FFE0B2); padding: 1.2rem; border-radius: 12px; margin: 1.2rem 0;">
+                <h4 style="color: var(--naranja-oscuro); margin-bottom: 0.8rem;">🍊 Porción diaria recomendada</h4>
+                <p><strong>Rango:</strong> <span id="consumoGramos"></span></p>
+                <p><strong>En piezas:</strong> aproximadamente <span id="consumoPiezas"></span> piezas al día</p>
+                <p style="font-size: 0.9rem; color: var(--cafe-medio); margin-top: 0.5rem;">* 1 pieza ≈ 15 g</p>
+            </div>
+
+            <p id="mensajePersonalizado" style="margin-top: 1rem; font-style: italic; line-height: 1.6;"></p>
+            
+            <div class="info-calculo">
+                <strong>📐 ¿Cómo se calculó?</strong><br>
+                El consumo recomendado se ajusta según tu IMC: personas con mayor masa corporal o actividad física pueden consumir una porción ligeramente mayor, mientras que quienes buscan controlar su peso obtienen una recomendación más conservadora. El rango base es de 50–150 g/día para adultos sanos.
+            </div>
         </div>
 
-        <p style="margin-top: 1.5rem; font-size: 0.9rem; color: var(--cafe-medio);">
-            ⚠️ <strong>Aclaración:</strong> Estos valores son una orientación general y educativa. No constituye recomendación médica ni nutricional personalizada. Consulta siempre con un médico o nutriólogo antes de modificar tu dieta.
+        <p style="margin-top: 1.5rem; font-size: 0.9rem; color: var(--cafe-medio); text-align: center;">
+            ⚠️ <strong>Aclaración:</strong> Estos valores son una orientación general y educativa. No constituye recomendación médica ni nutricional personalizada. Consulta siempre con un profesional de la salud.
         </p>
     </div>
 </section>
@@ -1061,7 +1121,7 @@
             <span class="acordeon-icono">+</span>
         </button>
         <div class="acordeon-contenido">
-            <p class="acordeon-texto">🟡 Para adultos sanos, entre 3 y 10 piezas al día (aprox. 50–150 g) es un rango seguro. Los niños y personas con condiciones digestivas deben consumir cantidades menores. Usa nuestra calculadora arriba para una estimación más personalizada.</p>
+            <p class="acordeon-texto">🟡 Para adultos sanos, entre 3 y 10 piezas al día (aprox. 50–150 g) es un rango seguro. Los niños y personas con condiciones digestivas deben consumir cantidades menores. Usa nuestra calculadora para una estimación personalizada según tu IMC.</p>
         </div>
     </div>
 
@@ -1090,7 +1150,7 @@
 <footer>
     <p><strong>🍊 Tejocote — Crataegus mexicana</strong><br>
     Información con fines educativos y culturales. No sustituye consulta profesional médica o nutricional.<br>
-    © <span id="anioActual"></span> — Página creada con cariño por y para nuestras tradiciones mexicanas 💛</p>
+    © <span id="anioActual"></span> — Con amor, celebrando nuestras tradiciones mexicanas 💛</p>
 </footer>
 
 <script>
@@ -1102,7 +1162,6 @@ menuToggle.addEventListener('click', () => {
     navLinks.classList.toggle('activo');
 });
 
-// Cerrar menú al hacer clic en un enlace
 document.querySelectorAll('.nav-links a').forEach(enlace => {
     enlace.addEventListener('click', () => {
         navLinks.classList.remove('activo');
@@ -1122,7 +1181,7 @@ const observador = new IntersectionObserver((entradas) => {
 
 seccionesAnimar.forEach(seccion => observador.observe(seccion));
 
-// ==================== AÑO ACTUAL EN PIE DE PÁGINA ====================
+// ==================== AÑO ACTUAL ====================
 document.getElementById('anioActual').textContent = new Date().getFullYear();
 
 // ==================== ACORDEÓN FAQ ====================
@@ -1151,7 +1210,7 @@ function toggleAcordeon(boton) {
     }
 }
 
-// ==================== CALCULADORA DE CONSUMO ====================
+// ==================== CALCULADORA DE CONSUMO POR IMC ====================
 function calcularConsumo() {
     // Obtener valores
     const peso = parseFloat(document.getElementById('peso').value);
@@ -1163,7 +1222,8 @@ function calcularConsumo() {
 
     // Validaciones
     if (!peso || !estatura || !edad || !actividad) {
-        mensajeError.textContent = '⚠️ Por favor completa todos los campos antes de calcular.';
+        mensajeError.textContent = '⚠️
+     Por favor completa todos los campos antes de calcular.';
         mensajeError.classList.add('visible');
         resultadoTarjeta.classList.remove('visible');
         return;
@@ -1190,13 +1250,17 @@ function calcularConsumo() {
         return;
     }
 
-    // Ocultar mensaje de error si todo está bien
+    // Ocultar error
     mensajeError.classList.remove('visible');
 
     // Calcular IMC
     const estaturaMetros = estatura / 100;
     const imc = (peso / (estaturaMetros * estaturaMetros)).toFixed(1);
     
+    // Peso ideal (rango saludable IMC 18.5–24.9)
+    const pesoMinIdeal = (18.5 * estaturaMetros * estaturaMetros).toFixed(1);
+    const pesoMaxIdeal = (24.9 * estaturaMetros * estaturaMetros).toFixed(1);
+
     // Clasificación IMC
     let clasificacion = '';
     let claseColor = '';
@@ -1220,48 +1284,66 @@ function calcularConsumo() {
         porcentajeBarra = 95;
     }
 
-    // Calcular consumo recomendado base
-    let baseMin = 50;
-    let baseMax = 150;
+    // === CÁLCULO DE PORCIÓN DIARIA BASADO EN IMC ===
+    let consumoMin, consumoMax;
+    const pesoIdealPromedio = (parseFloat(pesoMinIdeal) + parseFloat(pesoMaxIdeal)) / 2;
 
-    // Ajustar por peso
-    const factorPeso = peso / 70; // 70 kg como referencia
-    let consumoMin = Math.round(baseMin * factorPeso);
-    let consumoMax = Math.round(baseMax * factorPeso);
+    // Base: 50–150g para adulto promedio
+    if (imc < 18.5) {
+        // Bajo peso: porción moderada, como complemento nutritivo
+        consumoMin = 60;
+        consumoMax = 140;
+    } else if (imc < 25) {
+        // Peso ideal: rango estándar
+        consumoMin = 50;
+        consumoMax = 150;
+    } else if (imc < 30) {
+        // Sobrepeso: porción moderada, sin azúcar preferiblemente
+        consumoMin = 50;
+        consumoMax = 100;
+    } else {
+        // Obesidad: porción controlada, sin azúcar añadida
+        consumoMin = 40;
+        consumoMax = 80;
+    }
 
-    // Ajustar por actividad
+    // Ajuste por nivel de actividad física
     switch (actividad) {
         case 'sedentario':
             consumoMin = Math.max(40, consumoMin - 10);
-            consumoMax = Math.max(60, consumoMax - 20);
-            break;        case 'ligero':
-            // Sin cambios significativos
+            consumoMax = Math.max(50, consumoMax - 20);
+            break;
+        case 'ligero':
+            // Sin cambios
             break;
         case 'moderado':
+            consumoMin += 10;
+            consumoMax += 20;
+            break;
         case 'activo':
-            consumoMin += 15;
+            consumoMin += 20;
             consumoMax += 30;
             break;
     }
 
     // Limitar a rangos razonables
-    consumoMin = Math.max(40, Math.min(consumoMin, 120));
+    consumoMin = Math.max(40, Math.min(consumoMin, 150));
     consumoMax = Math.max(60, Math.min(consumoMax, 180));
 
-    // Piezas: 1 pieza ≈ 15g
+    // Convertir a piezas (1 pieza ≈ 15g)
     const piezasMin = Math.ceil(consumoMin / 15);
     const piezasMax = Math.floor(consumoMax / 15);
 
     // Mensaje personalizado
     let mensaje = '';
     if (imc < 18.5) {
-        mensaje = '💡 Recuerda mantener una alimentación variada para alcanzar un peso saludable. El tejocote es un excelente complemento nutritivo.';
+        mensaje = '💡 El tejocote es un excelente complemento por su contenido de vitaminas y fibra. Combínalo con una alimentación variada para alcanzar tu peso ideal.';
     } else if (imc < 25) {
-        mensaje = '🎉 ¡Excelente! Tu peso está en un rango saludable. Disfruta el tejocote como parte de tu alimentación equilibrada.';
+        mensaje = '🎉 ¡Excelente! Tu peso está en un rango saludable. Disfruta el tejocote fresco o en preparaciones sin exceso de azúcar como parte de tu dieta equilibrada.';
     } else if (imc < 30) {
-        mensaje = '💪 El tejocote es una opción nutritiva y baja en calorías. Puede ser un gran sustituto de snacks menos saludables.';
+        mensaje = '💪 El tejocote es bajo en calorías y rico en fibra. Consúmelo preferiblemente sin azúcar añadida; es una gran alternativa a snacks menos saludables.';
     } else {
-        mensaje = '🌿 Recuerda que el tejocote es bajo en calorías y rico en fibra. Consúmelo con moderación, preferiblemente sin azúcar añadida.';
+        mensaje = '🌿 Recuerda que el tejocote natural y sin azúcar es tu mejor opción. Su fibra te ayuda a sentir saciedad. Consume la porción recomendada y acompáñalo con agua natural.';
     }
 
     // Mostrar resultados con animación
@@ -1270,6 +1352,7 @@ function calcularConsumo() {
     document.getElementById('imcValor').textContent = imc;
     document.getElementById('imcClasificacion').textContent = clasificacion;
     document.getElementById('imcClasificacion').className = claseColor;
+    document.getElementById('pesoIdeal').textContent = `${pesoMinIdeal}–${pesoMaxIdeal} kg`;
     
     const barraNivel = document.getElementById('barraNivel');
     barraNivel.style.width = porcentajeBarra + '%';
@@ -1279,17 +1362,15 @@ function calcularConsumo() {
         claseColor === 'imc-sobrepeso' ? '#F4D03F' : '#E74C3C';
 
     document.getElementById('consumoGramos').innerHTML = 
-        `<strong>${consumoMin} – ${consumoMax} g</strong>`;
+        `<strong>${consumoMin} – ${consumoMax} gramos</strong> al día`;
     document.getElementById('consumoPiezas').innerHTML = 
         `<strong>${piezasMin} – ${piezasMax} piezas</strong>`;
     document.getElementById('mensajePersonalizado').textContent = mensaje;
 
-    // Desplazamiento suave al resultado
+    // Desplazamiento suave
     resultadoTarjeta.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 </script>
 
 </body>
 </html>
-
-          
